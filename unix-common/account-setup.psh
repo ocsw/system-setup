@@ -43,6 +43,9 @@ cat >> ~/.ssh/config <<EOF
 Host *
     AddKeysToAgent yes
     IdentitiesOnly yes
+    #
+    # https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh#openssh-client
+    KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,diffie-hellman-group-exchange-sha256
 EOF
 
 # Set the hostname (if relevant), since it will be in the public key files
