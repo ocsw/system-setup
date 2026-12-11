@@ -42,7 +42,8 @@
 # https://github.com/ocsw/dotfiles/blob/main/dot.bash_profile.d/scm_prompt.post.sh
 # for sample settings.
 
-# Do the initial SSH setup described in account-setup.psh
+# Do the initial SSH setup described in account-setup.psh; be sure to read the
+# update about key types
 
 # If using GPG for signing, install it and do the initial setup described in
 # account-setup.psh
@@ -58,17 +59,17 @@ ACCOUNT_NAME=ocsw
 # Authentication
 #
 # Remember to set a passphrase and record it securely!
-ssh-keygen -a 100 -t ed25519 -f "${HOME}/.ssh/github_${ACCOUNT_NAME}_ed25519"
+ssh-keygen -a 100 -t ecdsa -b 384 -f "${HOME}/.ssh/github_${ACCOUNT_NAME}_ecdsa"
 #
 # Can be skipped for the default account, but it's not a bad idea, especially
 # in case the default changes
 cat >> ~/.ssh/config <<EOF
 Host github-${ACCOUNT_NAME}
     Hostname github.com
-    IdentityFile ~/.ssh/github_${ACCOUNT_NAME}_ed25519
+    IdentityFile ~/.ssh/github_${ACCOUNT_NAME}_ecdsa
 EOF
 #
-cat "${HOME}/.ssh/github_${ACCOUNT_NAME}_ed25519.pub"
+cat "${HOME}/.ssh/github_${ACCOUNT_NAME}_ecdsa.pub"
 # Add the public key to the GitHub account
 
 #
@@ -87,9 +88,9 @@ cat "${HOME}/.ssh/github_${ACCOUNT_NAME}_ed25519.pub"
 # Signing - SSH way (new)
 #
 # Remember to set a passphrase and record it securely!
-ssh-keygen -a 100 -t ed25519 -f \
-    "${HOME}/.ssh/github_${ACCOUNT_NAME}_signing_ed25519"
-cat "${HOME}/.ssh/github_${ACCOUNT_NAME}_signing_ed25519.pub"
+ssh-keygen -a 100 -t ecdsa -b 384 -f \
+    "${HOME}/.ssh/github_${ACCOUNT_NAME}_signing_ecdsa"
+cat "${HOME}/.ssh/github_${ACCOUNT_NAME}_signing_ecdsa.pub"
 # Add the public key to the GitHub account
 
 
@@ -101,7 +102,7 @@ DEFAULT_ACCOUNT_NAME=ocsw
 
 cat >> ~/.ssh/config <<EOF
 Host github.com
-    IdentityFile ~/.ssh/github_${DEFAULT_ACCOUNT_NAME}_ed25519
+    IdentityFile ~/.ssh/github_${DEFAULT_ACCOUNT_NAME}_ecdsa
 EOF
 
 
@@ -150,7 +151,7 @@ git config --global user.email danielle.malament@gmail.com
 
 # SSH signing (new)
 git config --global user.signingkey \
-    "${HOME}/.ssh/github_${DEFAULT_ACCOUNT_NAME}_signing_ed25519.pub"
+    "${HOME}/.ssh/github_${DEFAULT_ACCOUNT_NAME}_signing_ecdsa.pub"
 
 # With this setting, it's not necessary to have insteadOf settings for HTTPS
 # for the default account's orgs (see below for explanation).  It's probably
@@ -184,7 +185,7 @@ git config -f "${ACCOUNT_CONFIG}" user.email danielle.malament@gmail.com
 
 # SSH signing (new)
 git config -f "${ACCOUNT_CONFIG}" user.signingkey \
-    "${HOME}/.ssh/github_${ACCOUNT_NAME}_signing_ed25519.pub"
+    "${HOME}/.ssh/github_${ACCOUNT_NAME}_signing_ecdsa.pub"
 
 # The $ACCOUNT_CONFIG file is also a good place to put any other org-level
 # settings you might need, such as 'remote.NAME.prune'.  (See the comments in

@@ -63,24 +63,46 @@ EOF
 #################
 
 #
-# Whenever possible, use ed25519 keys; the procedure typically looks like:
+# UPDATE - December 2026:
+#
+# The best type for new keys is currently mldsa44-ed25519 (file suffix
+# 'mldsa44_ed25519'), but it's not widely supported yet.  (It requires SSH
+# 10.6; GitHub, in particular, doesn't support it yet).
+#
+# There are somewhat differing opinions about fallbacks.  OpenSSH is going with
+# P-384 as the new default ('-t ecdsa -b 384', suffix 'ecdsa').  The other
+# option is RSA of at least 3072 bits.  I'm going with mldsa44-ed25519 -> P-384
+# -> RSA 4096 as the fallback order.
+#
+# Note: The -a 100 setting only affects the security of the passphrase for the
+# key.
+#
+
+#
+# Whenever possible, use mldsa44-ed25519 keys; the procedure typically looks
+# like:
 #
 # Remember to set a passphrase and record it securely!
-ssh-keygen -a 100 -t ed25519 -f "${HOME}/.ssh/PURPOSE_ed25519"
+ssh-keygen -a 100 -t mldsa44-ed25519 -f "${HOME}/.ssh/PURPOSE_mldsa44_ed25519"
 #
 cat >> ~/.ssh/config <<EOF
 Hostname HOSTNAME
-    IdentityFile ~/.ssh/PURPOSE_ed25519
+    IdentityFile ~/.ssh/PURPOSE_mldsa44_ed25519
 EOF
 #
-cat "${HOME}/.ssh/PURPOSE_ed25519.pub"
+cat "${HOME}/.ssh/PURPOSE_mldsa44_ed25519.pub"
 # Add the public key to e.g. an authorized_keys file on a remote system
 
 #
-# However, some systems (e.g. Azure) can't handle ed25519 keys yet, so use RSA
-# in those cases:
+# If mldsa44-ed25519 isn't supported by the systems you need to connect to,
+# fall back to ECDSA P-384:
 #
-ssh-keygen -t rsa -b 4096 -f "${HOME}/.ssh/PURPOSE_rsa"
+ssh-keygen -a 100 -t ecdsa -b 384 -f "${HOME}/.ssh/PURPOSE_ecdsa"
+# and substitute 'ecdsa' in the filenames in the other commands.
+#
+# If that's not supported either, use RSA:
+#
+ssh-keygen -a 100 -t rsa -b 4096 -f "${HOME}/.ssh/PURPOSE_rsa"
 # and substitute 'rsa' in the filenames in the other commands.
 
 
@@ -100,7 +122,7 @@ Host *
     UseKeychain yes
 EOF
 #
-for i in ~/.ssh/*_{dsa,ecdsa,ecdsa_sk,ed25519,ed25519_sk,rsa}; do
+for i in ~/.ssh/*_{dsa,ecdsa,ecdsa_sk,ed25519,ed25519_sk,mldsa44_ed25519,rsa}; do
     ssh-add --apple-use-keychain "$i"  # absolute path
 done
 #

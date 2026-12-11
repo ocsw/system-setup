@@ -25,7 +25,7 @@ if ! git config --global --get user.signingkey > /dev/null; then
     #git config --global user.signingkey KEY_ID
 
     # SSH signing (new)
-    git config --global user.signingkey ~/.ssh/github_..._signing_ed25519.pub
+    git config --global user.signingkey ~/.ssh/github_..._signing_ecdsa.pub
 fi
 
 
