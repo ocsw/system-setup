@@ -122,7 +122,7 @@ Host *
     UseKeychain yes
 EOF
 #
-for i in ~/.ssh/*_{dsa,ecdsa,ecdsa_sk,ed25519,ed25519_sk,mldsa44_ed25519,rsa}; do
+for i in ~/.ssh/*_{ecdsa,ecdsa_sk,ed25519,ed25519_sk,mldsa44_ed25519,rsa}; do
     ssh-add --apple-use-keychain "$i"  # absolute path
 done
 #
