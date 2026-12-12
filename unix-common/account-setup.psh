@@ -105,6 +105,10 @@ ssh-keygen -a 100 -t ecdsa -b 384 -f "${HOME}/.ssh/PURPOSE_ecdsa"
 ssh-keygen -a 100 -t rsa -b 4096 -f "${HOME}/.ssh/PURPOSE_rsa"
 # and substitute 'rsa' in the filenames in the other commands.
 
+# NOTE: PURPOSE can be 'id' for the default keyfiles.  These will be used if no
+# other IdentityFile is specified in .ssh/config or on the command line, even
+# with IdentitiesOnly set to yes.
+
 
 ################
 # SSH (Finish) #
